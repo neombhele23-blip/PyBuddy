@@ -1,7 +1,7 @@
 # 🐍 PyBuddy
 
 > A personal terminal chatbot with rule-based responses, persistent memory, and an AI brain.
-> Built from scratch as my first Python project — every line learned, typed, and debugged by hand.
+> Built from scratch — every line learned, typed, and debugged by hand.
 
 ---
 
