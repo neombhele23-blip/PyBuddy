@@ -8,6 +8,7 @@ from google import genai
 # Store the user's name
 user_name = ""
 memory = {}
+history = []
 # Predefined chatbot responses
 jokes = [
     "Why do programmers prefer dark mode? Because light attracts bugs!",
@@ -148,10 +149,10 @@ def ask_ai(message):
             facts.append(f"The user's name is {user_name}.")
 
         for thing, value in memory.items():
-         if thing == "fact":
-            facts.append(f"The user told you to remember this: {value}.")
-        else:
-            facts.append(f"The user's favorite {thing} is {value}.")
+            if thing == "fact":
+                facts.append(f"The user told you to remember this: {value}.")
+            else:
+                facts.append(f"The user's favorite {thing} is {value}.")
 
         context = "\n".join(facts)
 
@@ -160,10 +161,19 @@ def ask_ai(message):
         if not api_key:
             return "My AI key isn't set up. Ask my developer!"
 
+        # Build the conversation script FIRST
+        contents = []
+
+        for user_msg, bot_msg in history[-6:]:
+            contents.append({"role": "user", "parts": [{"text": user_msg}]})
+            contents.append({"role": "model", "parts": [{"text": bot_msg}]})
+
+        contents.append({"role": "user", "parts": [{"text": message}]})
+
         client = genai.Client(api_key=api_key)
         response = client.models.generate_content(
             model="gemini-3.5-flash-lite",
-            contents=message,
+            contents=contents,
             config=genai.types.GenerateContentConfig(
                 system_instruction=(
                     "You are PyBuddy, a friendly and enthusiastic personal "
@@ -193,6 +203,7 @@ def main():
         response = respond(user_input)
 
         print("PyBuddy:", response)
+        history.append((user_input, response))
 
         if user_input.lower().strip() in ["bye", "exit", "quit"]:
             save_memory()
