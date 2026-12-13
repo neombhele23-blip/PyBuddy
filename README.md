@@ -121,7 +121,7 @@ Every one of these taught a lesson:
 
 ## 🔮 Roadmap
 
-- [ ] Conversation history (AI remembers the last few messages)
+- [✅] Conversation history (AI remembers the last few messages)
 - [ ] GUI version (buttons and windows)
 - [ ] Voice input/output
 - [ ] More robust fuzzy matching
